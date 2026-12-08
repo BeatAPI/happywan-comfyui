@@ -1,0 +1,14 @@
+[project]
+name = "happywan-comfyui"
+description = "4–45s 1080p AI video, up to 70 omni-modal inputs, native audio, and built-in edit & extend on BeatAPI (20% off official list)."
+version = "1.0.0"
+license = { file = "LICENSE" }
+dependencies = ["Pillow>=10.0.0"]
+
+[project.urls]
+Repository = "https://github.com/BeatAPI/happywan-comfyui"
+Homepage = "https://beatapi.io/happywan-api"
+
+[tool.comfy]
+PublisherId = "beatapi"
+DisplayName = "BeatAPI HappyWan Nodes"
