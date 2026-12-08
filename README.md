@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/banner.svg" alt="HappyWan / Black Falcon ComfyUI Custom Nodes by BeatAPI" width="100%" />
+</p>
+
 # HappyWan / Black Falcon ComfyUI Custom Nodes — Zero-VRAM Cloud Inference (by BeatAPI)
 
 [![CI](https://github.com/BeatAPI/happywan-comfyui/actions/workflows/ci.yml/badge.svg)](https://github.com/BeatAPI/happywan-comfyui/actions/workflows/ci.yml)
@@ -17,11 +21,11 @@ Run **BeatAPI's HappyWan / Black Falcon pipeline** (`happywan`) inside ComfyUI w
 
 ```mermaid
 flowchart LR
-  A["ComfyUI Canvas (Local IMAGE Tensors)"] --> B["BeatAPI HappyWan Custom Node"]
+  A["ComfyUI Canvas (Local IMAGE Tensors)"] --> B["BeatAPI HappyWan Custom Nodes"]
   B -->|"Optional local media"| C["POST /v1/files"]
   C -->|"Public HTTPS URL"| B
   B -->|"Idempotency-Key + model=happywan"| D["POST /v1/videos/tasks"]
-  D -->|"task_id"| E["Poll GET /v1/tasks/{id}"]
+  D -->|"task_id"| E["Poll GET /v1/tasks/{id} or Webhook"]
   E -->|"succeeded"| F["MP4 Video URL + Usage Receipt"]
   E -->|"failed / moderated"| G["100% Automatic Refund"]
 ```
@@ -29,6 +33,9 @@ flowchart LR
 ## Included Node & Parameters (`BeatAPIHappyWanVideoNode`)
 
 Category: **`BeatAPI/HappyWan`**
+
+- **`BeatAPIHappyWanVideoNode`** — Generates video on BeatAPI (`POST /v1/videos/tasks`), uploads ComfyUI `IMAGE` tensors via `POST /v1/files`, and returns `video_url` + `task_id`.
+- **`BeatAPIHappyWanVideoSaver`** — Downloads `video_url` directly into ComfyUI's `output/` folder as a local `.mp4` file (zero external packages) and returns `(file_path, bytes_written)`.
 
 | Input / Output | Direction | Type | Description |
 | --- | --- | --- | --- |
@@ -68,6 +75,23 @@ Drag and drop any JSON file from [`workflows/`](workflows/) directly onto your C
 - [`workflows/text-to-video.json`](workflows/text-to-video.json) — Prompt-only video generation outputting `video_url` and `task_id`.
 - [`workflows/image-to-video.json`](workflows/image-to-video.json) — `LoadImage` wired into `first_frame` (uploads automatically to `POST /v1/files`).
 - [`workflows/reference-to-video.json`](workflows/reference-to-video.json) — Subject/character consistency template ready for multi-modal reference URLs.
+
+## Production Prompt & Workflow Cookbook (HappyWan)
+
+HappyWan excels at **long single-pass scenes (up to 45s)** and **dense omni-modal reference anchoring (up to 70 files)**. Use these verified patterns on BeatAPI:
+
+### Recipe 1: Multi-Shot 20s Commercial with Native Audio
+> *"Opening wide shot of an artisanal espresso bar at sunrise as steam rises from a copper portafilter (0-6s). Smooth whip-pan to a barista pouring silky latte art in crisp macro slow-motion (6-13s). Pull back to a sunlit walnut counter as morning street ambiance and gentle espresso hiss fade in (13-20s). 35mm cinema lens, natural film grain."*
+- Recommended params: `model: "happywan"`, `duration: 20`, `resolution: "1080p"`, `generate_audio: true` (`$2.824` on BeatAPI vs `$3.53` official list).
+
+### Recipe 2: Character + Motion + Voice Anchoring (`@image1`, `@video1`, `@audio1`)
+- Upload character sheets with `POST /v1/files` and cite them inline:
+  > *"Keep the jacket silhouette and facial likeness from `@image1`, match the handheld Steadicam pacing of `@video1`, and align footsteps and ambient wind to `@audio1`."*
+- Contract rule: whenever `reference_audios` is passed, pair it with at least one visual reference (`reference_images` or `reference_videos`).
+
+### Recipe 3: Same-Endpoint Wardrobe Edit & Seamless Clip Extension
+- **Edit (`task_type: "edit"`)**: Pass `reference_videos: [source_mp4]` + `prompt: "Replace the white linen shirt with matte olive suede while keeping the exact hand motion and studio lighting."`.
+- **Extend (`task_type: "extend"`)**: Pass `reference_videos: [source_mp4]`, `duration: 10`, `aspect_ratio: "adaptive"` to seamlessly continue the final motion vector.
 
 ## Why Use BeatAPI for HappyWan?
 
@@ -120,7 +144,7 @@ Yes. `happywan` is live in production on BeatAPI (`POST /v1/videos/tasks`) at 20
 480p $0.0353/s · 720p $0.0706/s · 1080p $0.1412/s (20% off Alibaba official list). There is no monthly seat subscription—you only pay for succeeded output seconds.
 
 ### 3. How do I switch models when a new HappyWan model ID launches?
-Set `BEATAPI_MODEL=<new-model-id>` (or pass the `model` parameter directly in your ComfyUI custom node). Because BeatAPI normalizes `POST /v1/videos/tasks` and `GET /v1/tasks/{task_id}`, your integration keeps working without rewriting request or polling logic.
+Set `BEATAPI_MODEL=<new-model-id>` (or pass the `model` parameter directly in your ComfyUI custom node pack). Because BeatAPI normalizes `POST /v1/videos/tasks` and `GET /v1/tasks/{task_id}`, your integration keeps working without rewriting request or polling logic.
 
 ### 4. Does this support reference images, videos, audio, and watermark-free output?
 Yes. Live `happywan` accepts up to **50 reference images**, **10 reference videos**, and **10 audio files** (@image1, @video1, @audio1) with resolutions up to **1080p** and clean watermark-free MP4 output.
