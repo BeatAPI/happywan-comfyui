@@ -15,7 +15,7 @@ Run **BeatAPI's HappyWan / Black Falcon pipeline** (`happywan`) inside ComfyUI w
 
 - **Live Model Page & Playground:** [beatapi.io/happywan-api](https://beatapi.io/happywan-api)
 - **All BeatAPI Models:** [beatapi.io/models](https://beatapi.io/models)
-- **Get a BeatAPI API Key:** [beatapi.io/dashboard/api-keys](https://beatapi.io/dashboard/api-keys)
+- **Get a BeatAPI API Key:** [beatapi.io/dashboard/apikeys](https://beatapi.io/dashboard/apikeys)
 
 ## Architecture
 
@@ -64,7 +64,7 @@ Restart ComfyUI and search for **`BeatAPI HappyWan`** in the node menu.
 
 ### Option 2: API Key Configuration
 
-Create a BeatAPI Bearer key at [beatapi.io/dashboard/api-keys](https://beatapi.io/dashboard/api-keys), then either:
+Create a BeatAPI Bearer key at [beatapi.io/dashboard/apikeys](https://beatapi.io/dashboard/apikeys), then either:
 1. Export `BEATAPI_API_KEY="sk-your-beatapi-key"` before launching ComfyUI (recommended so keys are never stored inside saved workflow JSONs), **or**
 2. Paste the key directly into the node's optional `api_key` widget for quick testing.
 
@@ -128,7 +128,7 @@ HappyWan excels at **long single-pass scenes (up to 45s)** and **dense omni-moda
 
 | HTTP Status | Meaning | How to Fix |
 | --- | --- | --- |
-| `401 Unauthorized` | Missing or invalid `BEATAPI_API_KEY` | Generate or rotate your Bearer key at [beatapi.io/dashboard/api-keys](https://beatapi.io/dashboard/api-keys). |
+| `401 Unauthorized` | Missing or invalid `BEATAPI_API_KEY` | Generate or rotate your Bearer key at [beatapi.io/dashboard/apikeys](https://beatapi.io/dashboard/apikeys). |
 | `402 Payment Required` | Insufficient USD balance for selected tier | Top up your BeatAPI balance; failed jobs are refunded automatically. |
 | `413 / 415` | Upload file exceeds size limit or unsupported MIME | Keep images/audio ≤ 50 MB and videos ≤ 100 MB; send raw bytes with exact `Content-Type` & `Content-Length`. |
 | `422 Unprocessable Entity` | Parameter outside live model contract | Verify resolution, aspect ratio, duration, and reference counts against the live model spec. |
@@ -165,8 +165,11 @@ Verifies node registration (`NODE_CLASS_MAPPINGS`), input schema integrity, URL 
 
 ## Related BeatAPI Projects
 
+- **HappyWan Overview Guide:** [beatapi.io/blog/what-is-happywan](https://beatapi.io/blog/what-is-happywan)
+- **HappyWan Pricing Breakdown (5 Locales):** [beatapi.io/blog/happywan-api-pricing](https://beatapi.io/blog/happywan-api-pricing)
+- **HappyWan vs Seedance 2.5 Comparison:** [beatapi.io/blog/happywan-vs-seedance-2-5](https://beatapi.io/blog/happywan-vs-seedance-2-5)
 - **Live BeatAPI Model Page & Playground:** [beatapi.io/happywan-api](https://beatapi.io/happywan-api)
-- **150+ HappyWan Prompts Gallery:** [beatapi.io/happywan-prompts](https://beatapi.io/happywan-prompts)
+- **200+ HappyWan Prompts Gallery:** [beatapi.io/happywan-prompts](https://beatapi.io/happywan-prompts)
 - **BeatAPI/awesome-happywan-prompts:** [github.com/BeatAPI/awesome-happywan-prompts](https://github.com/BeatAPI/awesome-happywan-prompts)
 - **MCP Server (Claude / Cursor / Glama):** [BeatAPI/happywan-mcp](https://github.com/BeatAPI/happywan-mcp)
 - **n8n Community Node:** [BeatAPI/n8n-nodes-happywan](https://github.com/BeatAPI/n8n-nodes-happywan)
