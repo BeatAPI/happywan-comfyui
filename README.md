@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://beatapi.io/happywan-api?utm_source=github&utm_medium=readme&utm_campaign=happywan-comfyui">
+  <a href="https://beatapi.io/happywan-api?utm_source=github&utm_medium=referral&utm_campaign=happywan-comfyui">
     <img src="assets/banner.svg" alt="HappyWan / Black Falcon ComfyUI Custom Nodes by BeatAPI" width="100%" />
   </a>
 </p>
@@ -12,18 +12,18 @@
 [![ComfyUI Custom Nodes](https://img.shields.io/badge/ComfyUI-Custom%20Nodes-10b981?style=flat-square)](https://github.com/BeatAPI/happywan-comfyui)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=flat-square)](LICENSE)
 
-**[HappyWan API](https://beatapi.io/happywan-api?utm_source=github&utm_medium=readme&utm_campaign=happywan-comfyui) · [200+ Prompts Gallery (Web)](https://beatapi.io/happywan-prompts?utm_source=github&utm_medium=readme&utm_campaign=happywan-comfyui) · [Prompt Gallery (GitHub)](https://github.com/BeatAPI/awesome-happywan-prompts) · [API Starter Kit](https://github.com/BeatAPI/happywan-api) · [MCP Server](https://github.com/BeatAPI/happywan-mcp) · [n8n Node](https://github.com/BeatAPI/n8n-nodes-happywan)**
+**[HappyWan API](https://beatapi.io/happywan-api?utm_source=github&utm_medium=referral&utm_campaign=happywan-comfyui) · [200+ Prompts Gallery (Web)](https://beatapi.io/happywan-prompts?utm_source=github&utm_medium=referral&utm_campaign=happywan-comfyui) · [Prompt Gallery (GitHub)](https://github.com/BeatAPI/awesome-happywan-prompts) · [API Starter Kit](https://github.com/BeatAPI/happywan-api) · [MCP Server](https://github.com/BeatAPI/happywan-mcp) · [n8n Node](https://github.com/BeatAPI/n8n-nodes-happywan)**
 
 [![HappyWan API Pricing Compared: $6.35 vs $9.00 for 45s 1080p](https://img.youtube.com/vi/Qnx6AUbfR9Y/maxresdefault.jpg)](https://www.youtube.com/watch?v=Qnx6AUbfR9Y)
 
-**Watch & Listen:** [YouTube Video](https://www.youtube.com/watch?v=Qnx6AUbfR9Y) · [Listen on Spotify (EP03)](https://open.spotify.com/episode/2kii9XG2Zqzkv6Bv00CXoa) · [200+ Live Prompts Gallery](https://beatapi.io/happywan-prompts?utm_source=github&utm_medium=readme&utm_campaign=happywan-comfyui)
+**Watch & Listen:** [YouTube Video](https://www.youtube.com/watch?v=Qnx6AUbfR9Y) · [Listen on Spotify (EP03)](https://open.spotify.com/episode/2kii9XG2Zqzkv6Bv00CXoa) · [200+ Live Prompts Gallery](https://beatapi.io/happywan-prompts?utm_source=github&utm_medium=referral&utm_campaign=happywan-comfyui)
 
 Run **BeatAPI's HappyWan / Black Falcon pipeline** (`happywan`) inside ComfyUI with **zero local GPU VRAM** and **zero third-party HTTP dependencies** (built on Python's stdlib `urllib.request`). Local ComfyUI `IMAGE` tensors are encoded to PNG and uploaded automatically via BeatAPI `POST /v1/files`.
 
-- **Live Model Page & Playground:** [beatapi.io/happywan-api](https://beatapi.io/happywan-api?utm_source=github&utm_medium=readme&utm_campaign=happywan-comfyui)
-- **200+ Real HappyWan Prompts & 45s Examples:** [beatapi.io/happywan-prompts](https://beatapi.io/happywan-prompts?utm_source=github&utm_medium=readme&utm_campaign=happywan-comfyui) · [BeatAPI/awesome-happywan-prompts](https://github.com/BeatAPI/awesome-happywan-prompts)
-- **All BeatAPI Models:** [beatapi.io/models](https://beatapi.io/models?utm_source=github&utm_medium=readme&utm_campaign=happywan-comfyui)
-- **Get a BeatAPI API Key:** [beatapi.io/dashboard/apikeys](https://beatapi.io/dashboard/apikeys?utm_source=github&utm_medium=readme&utm_campaign=happywan-comfyui)
+- **Live Model Page & Playground:** [beatapi.io/happywan-api](https://beatapi.io/happywan-api?utm_source=github&utm_medium=referral&utm_campaign=happywan-comfyui)
+- **200+ Real HappyWan Prompts & 45s Examples:** [beatapi.io/happywan-prompts](https://beatapi.io/happywan-prompts?utm_source=github&utm_medium=referral&utm_campaign=happywan-comfyui) · [BeatAPI/awesome-happywan-prompts](https://github.com/BeatAPI/awesome-happywan-prompts)
+- **All BeatAPI Models:** [beatapi.io/models](https://beatapi.io/models?utm_source=github&utm_medium=referral&utm_campaign=happywan-comfyui)
+- **Get a BeatAPI API Key:** [beatapi.io/dashboard/apikeys](https://beatapi.io/dashboard/apikeys?utm_source=github&utm_medium=referral&utm_campaign=happywan-comfyui)
 
 ## Architecture
 
